@@ -1,0 +1,4 @@
+{
+  "REPLACE-with-a-long-random-operator-token": { "name": "admin", "role": "operator" },
+  "REPLACE-with-a-long-random-viewer-token": { "name": "guest", "role": "viewer" }
+}

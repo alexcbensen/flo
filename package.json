@@ -1,0 +1,22 @@
+{
+  "name": "flo-dashboard",
+  "version": "0.1.0",
+  "description": "A self-hosted control room for AI agents: live status board, a feed for findings and questions, and an optional shared web terminal.",
+  "main": "server.js",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "FLO_DEMO=1 FLO_DATA_DIR=./data-demo node server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "node-pty": "^1.0.0"
+  }
+}

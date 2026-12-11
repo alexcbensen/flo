@@ -1,0 +1,9 @@
+node_modules
+.git
+data
+data-demo
+test
+tokens.json
+.env
+.env.*
+*.md

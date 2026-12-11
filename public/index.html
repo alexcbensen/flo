@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flo</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/xterm.min.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 20c4-8 7 4 11-4s5 0 7-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span id="title">Flo</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="terminal" id="tab-terminal-btn" hidden>Terminal</button>
+  </nav>
+  <div class="bar-right">
+    <span id="conn" class="conn" title="Live updates"></span>
+    <span id="presence" class="presence"></span>
+    <span id="me" class="me"></span>
+    <a href="/logout" class="logout">Sign out</a>
+  </div>
+</header>
+
+<main>
+  <section id="tab-overview" class="tab active">
+    <div class="grid">
+      <section class="panel agents-panel">
+        <div class="panel-head"><h2>Agents</h2><span class="counts" id="agent-counts"></span></div>
+        <div id="agents" class="agents"></div>
+      </section>
+      <section class="panel feed-panel">
+        <div class="panel-head">
+          <h2>Feed</h2>
+          <div class="filters" id="feed-filters">
+            <button data-f="open" class="on">Open</button>
+            <button data-f="all">All</button>
+            <button data-f="archived">Archived</button>
+          </div>
+        </div>
+        <div id="feed" class="feed"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="tab-terminal" class="tab">
+    <div class="term-bar">
+      <select id="term-session" aria-label="Session"></select>
+      <span id="term-state" class="term-state"></span>
+      <span class="spacer"></span>
+      <button id="term-font-dn" aria-label="Smaller text">A-</button>
+      <button id="term-font-up" aria-label="Larger text">A+</button>
+    </div>
+    <div id="terminal"></div>
+  </section>
+</main>
+
+<template id="tpl-item">
+  <article class="item">
+    <div class="item-head">
+      <span class="chip kind"></span>
+      <span class="title"></span>
+      <span class="meta"></span>
+    </div>
+    <div class="body"></div>
+    <div class="replies"></div>
+    <div class="actions">
+      <button data-act="resolve"></button>
+      <button data-act="reply">Reply</button>
+      <button data-act="archive"></button>
+    </div>
+    <form class="reply-form" hidden><input name="r" placeholder="Reply" autocomplete="off"><button>Send</button></form>
+  </article>
+</template>
+
+<script src="/vendor/xterm.min.js"></script>
+<script src="/vendor/addon-fit.min.js"></script>
+<script src="/vendor/addon-web-links.min.js"></script>
+<script src="/vendor/addon-unicode11.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
