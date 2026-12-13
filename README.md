@@ -19,6 +19,10 @@ No framework, no build step. Node + Express on the server, plain JS in the page.
 
 ![Overview](docs/overview.png)
 
+## Why "Flo"
+
+Short for *workflow*. Flo is the room you watch your agents' work flow through: what's running, what they found, and what's waiting on you.
+
 ## Quick start
 
 ```sh
